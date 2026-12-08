@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091448-243A-oeis-a391810-comment-c8",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 1$, define row $m$ of Hanna’s Laurent coefficient triangle by\n$$\nB_m=\\left\\lfloor\\frac{m+1}{2}\\right\\rfloor^2,\\qquad\nS_m(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{m+j},\\qquad\nT(m,k)=[x^{-k}]S_m(x)\\quad(0\\le k\\le B_m).\n$$\nExpand at $x=0$ in the formal Laurent field $\\mathbb Q((x))$ and sum coefficientwise. Negative integer powers use inverses in that field. The summand with $j=0$ is zero.\n\nProve that for every integer $n\\ge 1$, the last entry of row $2n$ satisfies\n$$\nT(2n,n^2)=(-1)^{n-1}n.\n$$",
+          "title": "Hanna’s OEIS A391810 Comment (C.8) on the last entry in each even row",
+          "value": "The formula determines the exact signed coefficient at the last column of every even row."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 1$，按下式定义 Hanna 的 Laurent 系数三角阵的第 $m$ 行。\n$$\nB_m=\\left\\lfloor\\frac{m+1}{2}\\right\\rfloor^2,\\qquad\nS_m(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{m+j},\\qquad\nT(m,k)=[x^{-k}]S_m(x)\\quad(0\\le k\\le B_m).\n$$\n在形式 Laurent 域 $\\mathbb Q((x))$ 中于 $x=0$ 展开并逐系数求和。负整数幂使用该域中的逆元。$j=0$ 的求和项为零。\n\n证明对每个整数 $n\\ge 1$，第 $2n$ 行的末项满足\n$$\nT(2n,n^2)=(-1)^{n-1}n.\n$$",
+          "title": "Hanna 的 OEIS A391810 评注 (C.8) 中的偶数行末项公式",
+          "value": "该公式给出每个偶数行最后一列的精确带符号系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Revision 39 (3 February 2026), COMMENTS (C.8), “(C.8) T(2*n, n^2) = (-1)^(n-1)*n for n >= 1.” The NAME, COMMENTS row-bound line and FORMULA (1) define the row and its indices.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed (C.8). Haobo Ma and Wenlin Zhang proved the equality for every positive index in Corollary 3 of their version 4 note (DOI 10.5281/zenodo.23885969). The TrureTuring contributors proved the same full equality in D5.S3.ArithSums.HannaLaurentEndpoints.endpoints, second conjunct, at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "80eec0a5fe1a98ac83aeb836dd40e227e6a56b16",
+        "sha256": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89"
+      },
+      "state": "preparing",
+      "target_digest": "1de6108ccc634374ca0079d5ea16f81df87b31362b081f4d88e899aaa9bf0355"
+    }
+  }
 }
