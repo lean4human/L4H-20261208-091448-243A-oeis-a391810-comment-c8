@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_m(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{m+j}",
+      "id": "bilateral-laurent-definition",
+      "lean_fragment": "let xj : LaurentSeries ℚ := HahnSeries.single j 1\n    (xj * (1 - xj) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(m,k)=[x^{-k}]S_m(x)",
+      "id": "coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ,\n    let xj : LaurentSeries ℚ := HahnSeries.single j 1\n    (xj * (1 - xj) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(2n,n^2)=(-1)^{n-1}n.",
+      "id": "even-row-endpoint",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → HannaA391810.T (2 * n) (n ^ 2) = (-1 : ℚ) ^ (n - 1) * (n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80eec0a5fe1a98ac83aeb836dd40e227e6a56b16",
+  "reading": {
+    "en": {
+      "contribution": "C.8 determines the signed final coefficient in every positive even row.",
+      "credit": "Paul D. Hanna introduced (C.8) in A391810 revision 2 on 21 December 2025 (revision history, retained in revision 39 of 3 February 2026). Haobo Ma and Wenlin Zhang proved the formula in Corollary 3, page 4 of their 2 November 2026 version 4 note, DOI 10.5281/zenodo.23885969. The second conjunct of TrureTuring's endpoints theorem at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the same statement.",
+      "motivation": "The irregular triangle records the nonpositive formal Laurent coefficients of a bilateral sum.",
+      "statement": "For each integer $m\\ge 1$, define row $m$ of Hanna’s Laurent coefficient triangle by\n$$\nB_m=\\left\\lfloor\\frac{m+1}{2}\\right\\rfloor^2,\\qquad\nS_m(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{m+j},\\qquad\nT(m,k)=[x^{-k}]S_m(x)\\quad(0\\le k\\le B_m).\n$$\nExpand at $x=0$ in the formal Laurent field $\\mathbb Q((x))$ and sum coefficientwise. Negative integer powers use inverses in that field. The summand with $j=0$ is zero.\n\nProve that for every integer $n\\ge 1$, the last entry of row $2n$ satisfies\n$$\nT(2n,n^2)=(-1)^{n-1}n.\n$$",
+      "title": "Hanna’s OEIS A391810 Comment (C.8) on the last entry in each even row"
+    },
+    "zh": {
+      "contribution": "评注 C.8 确定每个正偶数行的末项及其符号。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 A391810 第 2 版加入 C.8，第 39 版（2026 年 2 月 3 日）保留该式。Haobo Ma 与 Wenlin Zhang 在 2026 年 11 月 2 日第 4 版札记第 4 页推论 3 给出书面证明。固定 TrureTuring 提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 endpoints 定理第二个合取项给出同一全域形式证明。",
+      "motivation": "Hanna 的不规则三角表逐行记录双边形式 Laurent 级数的非正幂系数。",
+      "statement": "对每个整数 $m\\ge 1$，按下式定义 Hanna 的 Laurent 系数三角阵的第 $m$ 行。\n$$\nB_m=\\left\\lfloor\\frac{m+1}{2}\\right\\rfloor^2,\\qquad\nS_m(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{m+j},\\qquad\nT(m,k)=[x^{-k}]S_m(x)\\quad(0\\le k\\le B_m).\n$$\n在形式 Laurent 域 $\\mathbb Q((x))$ 中于 $x=0$ 展开并逐系数求和。负整数幂使用该域中的逆元。$j=0$ 的求和项为零。\n\n证明对每个整数 $n\\ge 1$，第 $2n$ 行的末项满足\n$$\nT(2n,n^2)=(-1)^{n-1}n.\n$$",
+      "title": "Hanna 的 OEIS A391810 评注 (C.8) 中的偶数行末项公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091448-243A-oeis-a391810-comment-c8",
+  "review_scope": {
+    "boundary_cases": "For j>0 the least exponent is j; for j=-h<0 it is h(h-m-1). Both tails tend to positive infinity. At j=0 the summand is zero for m≥1. When n=1, row 2 ends at column 1 and the value is 1.",
+    "correspondence": {
+      "conclusion": "The last coefficient in every positive even row equals (-1)^(n-1) times n in ℚ, giving a positive sign for odd n and negative sign for even n.",
+      "correspondence": "The Lean literal coefficient is the coefficient of the summable bilateral family. The fixed theorem endpoints has the same row, column, positive-index hypothesis, and rational equality in its second conjunct.",
+      "definitions": "HahnSeries.single j 1 is x^j in the formal Laurent field. The exponent (m : ℤ)+j uses integer powers, and coefficient at -(k : ℤ) corresponds to x^(-k). Finsum sums finitely many nonzero coefficients at each exponent.",
+      "hypotheses": "Each row m is positive. C.8 requires every integer n≥1, represented by n : ℕ with 1 ≤ n. Row 2*n is positive and its inclusive endpoint is floor((2*n+1)/2)^2=n^2.",
+      "reviewer": "site-review-cQIpD-S8Uckjrp1zSiXbwP8QP8dRmoEblPiQoOOMBzk",
+      "scope": "This is precisely C.8. C.6 is the odd-row endpoint, C.7 the odd-row penultimate coefficient, and C.9 the even-row penultimate coefficient; C.1–C.5, C.10, C.11 and formulas (2)–(6) assert separate values or functionals.",
+      "source_statement": "A391810 revision 39, COMMENTS (C.8): T(2*n, n^2) = (-1)^(n-1)*n for n >= 1. NAME, row-bound COMMENT, and FORMULA (1) fix the coefficient convention and inclusive endpoint."
+    },
+    "dependencies": "Mathlib LaurentSeries and HahnSeries.Summable. At the fixed upstream revision, summand_order, coefficient_finite, family, and series of HannaLaurentRowSums justify the coefficientwise sum, and series_coefficient identifies its nonpositive coefficients with the integer polynomial. The endpoints theorem uses the divisor formula.",
+    "domains": "Rows and columns use natural numbers, summation indices and Laurent exponents use integers, and coefficients use rational numbers. The asserted parameter is every positive natural number n.",
+    "nonvacuity": "Every positive row has a formally summable Laurent family and a defined coefficient at the inclusive final column.",
+    "preparer": "site-publication-80eec0a5fe1a98ac83aeb836dd40e227e6a56b16",
+    "reviewer": "site-review-cQIpD-S8Uckjrp1zSiXbwP8QP8dRmoEblPiQoOOMBzk",
+    "source_sha256": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89",
+    "target_digest": "1de6108ccc634374ca0079d5ea16f81df87b31362b081f4d88e899aaa9bf0355"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Revision 39 (3 February 2026), COMMENTS (C.8), “(C.8) T(2*n, n^2) = (-1)^(n-1)*n for n >= 1.” The NAME, COMMENTS row-bound line and FORMULA (1) define the row and its indices.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed (C.8). Haobo Ma and Wenlin Zhang proved the equality for every positive index in Corollary 3 of their version 4 note (DOI 10.5281/zenodo.23885969). The TrureTuring contributors proved the same full equality in D5.S3.ArithSums.HannaLaurentEndpoints.endpoints, second conjunct, at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "80eec0a5fe1a98ac83aeb836dd40e227e6a56b16",
+    "sha256": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89"
+  },
+  "source_digest": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89",
+  "sources": {
+    "README.md": {
+      "sha256": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\n/-- The coefficient of `x^(-k)` in Hanna's bilateral Laurent series for row `n ≥ 1`. -/\nnoncomputable def HannaA391810.T (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ,\n    let xj : LaurentSeries ℚ := HahnSeries.single j 1\n    (xj * (1 - xj) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n\n/-- COMMENT (C.8) of OEIS A391810. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → HannaA391810.T (2 * n) (n ^ 2) = (-1 : ℚ) ^ (n - 1) * (n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "1de6108ccc634374ca0079d5ea16f81df87b31362b081f4d88e899aaa9bf0355"
+  },
+  "target_id": "proposition"
+}
