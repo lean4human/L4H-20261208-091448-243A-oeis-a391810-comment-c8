@@ -24,6 +24,30 @@
           "value": "该公式给出每个偶数行最后一列的精确带符号系数。"
         }
       },
+      "review": {
+        "boundary_cases": "For j>0 the least exponent is j; for j=-h<0 it is h(h-m-1). Both tails tend to positive infinity. At j=0 the summand is zero for m≥1. When n=1, row 2 ends at column 1 and the value is 1.",
+        "correspondence": {
+          "conclusion": "The last coefficient in every positive even row equals (-1)^(n-1) times n in ℚ, giving a positive sign for odd n and negative sign for even n.",
+          "correspondence": "The Lean literal coefficient is the coefficient of the summable bilateral family. The fixed theorem endpoints has the same row, column, positive-index hypothesis, and rational equality in its second conjunct.",
+          "definitions": "HahnSeries.single j 1 is x^j in the formal Laurent field. The exponent (m : ℤ)+j uses integer powers, and coefficient at -(k : ℤ) corresponds to x^(-k). Finsum sums finitely many nonzero coefficients at each exponent.",
+          "hypotheses": "Each row m is positive. C.8 requires every integer n≥1, represented by n : ℕ with 1 ≤ n. Row 2*n is positive and its inclusive endpoint is floor((2*n+1)/2)^2=n^2.",
+          "reviewer": "site-review-cQIpD-S8Uckjrp1zSiXbwP8QP8dRmoEblPiQoOOMBzk",
+          "scope": "This is precisely C.8. C.6 is the odd-row endpoint, C.7 the odd-row penultimate coefficient, and C.9 the even-row penultimate coefficient; C.1–C.5, C.10, C.11 and formulas (2)–(6) assert separate values or functionals.",
+          "source_statement": "A391810 revision 39, COMMENTS (C.8): T(2*n, n^2) = (-1)^(n-1)*n for n >= 1. NAME, row-bound COMMENT, and FORMULA (1) fix the coefficient convention and inclusive endpoint."
+        },
+        "dependencies": "Mathlib LaurentSeries and HahnSeries.Summable. At the fixed upstream revision, summand_order, coefficient_finite, family, and series of HannaLaurentRowSums justify the coefficientwise sum, and series_coefficient identifies its nonpositive coefficients with the integer polynomial. The endpoints theorem uses the divisor formula.",
+        "domains": "Rows and columns use natural numbers, summation indices and Laurent exponents use integers, and coefficients use rational numbers. The asserted parameter is every positive natural number n.",
+        "evidence": {
+          "audit_sha256": "203f4e59635a9b6ecf46701816951aea102b89bf88004468dbe74b2806aadbdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "378e8e51eba0ca9540b8ab55f2f2839bfa1c5bf824841bd688a803729f3ee18c"
+        },
+        "nonvacuity": "Every positive row has a formally summable Laurent family and a defined coefficient at the inclusive final column.",
+        "preparer": "site-publication-80eec0a5fe1a98ac83aeb836dd40e227e6a56b16",
+        "reviewer": "site-review-cQIpD-S8Uckjrp1zSiXbwP8QP8dRmoEblPiQoOOMBzk",
+        "source_sha256": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89",
+        "target_digest": "1de6108ccc634374ca0079d5ea16f81df87b31362b081f4d88e899aaa9bf0355"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "80eec0a5fe1a98ac83aeb836dd40e227e6a56b16",
         "sha256": "58df7eb7c26b1f1aea8d494f96e57344c635cbcf9f4f27fc991a0f2681318d89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1de6108ccc634374ca0079d5ea16f81df87b31362b081f4d88e899aaa9bf0355"
     }
   }
